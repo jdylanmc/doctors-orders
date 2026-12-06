@@ -1,0 +1,8 @@
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: standard, classic
+## Title: Doctor's Orders
+## Notes: A small WoW Forever addon checklist. Type /doctorsorders.
+## Author: jdylanmc
+
+DoctorsOrders.lua
