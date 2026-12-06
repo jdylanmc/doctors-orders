@@ -1,5 +1,4 @@
-if not WOW_PROJECT_CAMELOT or WOW_PROJECT_ID ~= WOW_PROJECT_CAMELOT
-    or select(4, GetBuildInfo()) ~= 16001 then
+if not WOW_PROJECT_CAMELOT or WOW_PROJECT_ID ~= WOW_PROJECT_CAMELOT then
     return
 end
 

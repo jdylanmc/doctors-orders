@@ -1,6 +1,7 @@
 # Doctor's Orders
 
-A tiny **WoW Forever 1.60.1 only** (interface `16001`) companion checklist.
+A tiny **WoW Forever-only** companion checklist. The current development/test
+target is **1.60.1** (TOC interface `16001`); live-client proof remains pending.
 Type `/doctorsorders` or `/docorders` to print the checklist in chat.
 
 The sole recommendation is [Grudgekeeper](https://www.curseforge.com/wow/addons/grudgekeeper):
@@ -11,7 +12,9 @@ Run the command again to refresh; use `/grudge` to open Grudgekeeper itself.
 
 No profiles, saved settings, automatic enabling, addon downloads, or changes to
 other addons. Grudgekeeper is **not** a TOC dependency: this checklist must load
-even when it is missing. Other WoW clients and interface versions are unsupported.
+even when it is missing. Other WoW clients are unsupported. Later Forever patches
+are not blocked by Lua, though the client may require **Load out of date AddOns**
+until the TOC is updated. Future API compatibility remains unverified.
 
 ## Install
 

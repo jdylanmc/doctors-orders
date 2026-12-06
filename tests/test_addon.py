@@ -96,12 +96,18 @@ class ChecklistTests(unittest.TestCase):
         self.assertEqual(self.lua.globals().SLASH_DOCTORSORDERS2, "/docorders")
         self.assertIn("Doctor's Orders", self.checklist())
 
+    def test_later_forever_patch_registers_and_prints_checklist(self):
+        self.lua.execute("interfaceVersion = 16002")
+        self.load_addon()
+        self.assertEqual(self.lua.globals().SLASH_DOCTORSORDERS1, "/doctorsorders")
+        self.assertIn("[x] Grudgekeeper: installed", self.checklist())
+
     def test_other_clients_do_not_register_or_query_addons(self):
         for setup in (
             "WOW_PROJECT_ID = 1",
             "WOW_PROJECT_CAMELOT = nil",
-            "interfaceVersion = 120105",
-            "interfaceVersion = 16002",
+            "WOW_PROJECT_ID = 1; interfaceVersion = 120105",
+            "WOW_PROJECT_ID = 2; interfaceVersion = 16002",
         ):
             with self.subTest(setup=setup):
                 self.setUp()
