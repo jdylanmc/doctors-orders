@@ -1,0 +1,6 @@
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: standard, classic
+## Title: Doctor's Orders
+## Notes: The addons I use in WoW Forever. Collection marker only.
+## Author: jdylanmc
