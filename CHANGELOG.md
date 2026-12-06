@@ -7,5 +7,5 @@ No release or versioning policy has been established.
 
 ### Added
 
-- Add a WoW Forever companion checklist for Grudgekeeper, with installed,
-  missing and disabled status plus CurseForge dependency setup guidance.
+- Add a WoW Forever addon collection starting with Grudgekeeper, with a
+  metadata-only package and CurseForge dependency setup guidance.
