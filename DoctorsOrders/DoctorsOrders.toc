@@ -2,7 +2,5 @@
 ## AllowLoadGameType: forever
 ## ExcludeLoadGameType: standard, classic
 ## Title: Doctor's Orders
-## Notes: A small WoW Forever addon checklist. Type /doctorsorders.
+## Notes: The addons I use in WoW Forever. Collection marker only.
 ## Author: jdylanmc
-
-DoctorsOrders.lua

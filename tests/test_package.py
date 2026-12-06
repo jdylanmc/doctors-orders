@@ -9,23 +9,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PackageTests(unittest.TestCase):
-    def test_reproducible_archive_contains_only_installable_runtime(self):
+    def test_reproducible_archive_contains_only_collection_manifest(self):
         first = build_archive()
         self.assertEqual(first, build_archive())
         with ZipFile(BytesIO(first)) as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(
-                set(archive.namelist()),
-                {"DoctorsOrders/DoctorsOrders.toc", "DoctorsOrders/DoctorsOrders.lua"},
+                archive.namelist(),
+                ["DoctorsOrders/DoctorsOrders.toc"],
             )
-            for name in archive.namelist():
-                self.assertEqual(archive.read(name), (ROOT / name).read_bytes())
-            toc = archive.read("DoctorsOrders/DoctorsOrders.toc").decode()
-            for line in toc.splitlines():
-                if line.strip() and not line.startswith("#"):
-                    self.assertIn("DoctorsOrders/" + line, archive.namelist())
-            self.assertIn("## AllowLoadGameType: forever", toc)
-            self.assertIn("## ExcludeLoadGameType: standard, classic", toc)
+            name = archive.namelist()[0]
+            self.assertEqual(archive.read(name), (ROOT / name).read_bytes())
+            self.assertEqual(Path(name).parent.name, Path(name).stem)
+
+    def test_manifest_has_only_metadata_and_no_in_game_dependencies(self):
+        toc = (ROOT / "DoctorsOrders" / "DoctorsOrders.toc").read_text()
+        lines = [line for line in toc.splitlines() if line.strip()]
+        self.assertTrue(all(line.startswith("## ") for line in lines), toc)
+        metadata = dict(line[3:].split(": ", 1) for line in lines)
+        self.assertEqual(metadata["Interface"], "16001")
+        self.assertEqual(metadata["AllowLoadGameType"], "forever")
+        self.assertEqual(
+            set(metadata["ExcludeLoadGameType"].split(", ")), {"standard", "classic"}
+        )
+        self.assertFalse(
+            {"dependencies", "requireddeps", "dep"} & {key.lower() for key in metadata}
+        )
 
 
 if __name__ == "__main__":
